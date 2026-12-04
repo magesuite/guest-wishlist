@@ -1,0 +1,23 @@
+<?php
+/**
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ * @var \MageSuite\GuestWishlist\Model\ViewModel\CopyConfirmation $viewModel
+ */
+$viewModel = $block->getViewModel();
+?>
+<form class="cs-guest-wishlist-copy" action="<?= $escaper->escapeUrl($viewModel->getConfirmUrl()) ?>" method="post">
+    <?= $block->getChildHtml('formkey') ?>
+    <input type="hidden" name="sharing_code" value="<?= $escaper->escapeHtmlAttr($viewModel->getSharingCode()) ?>">
+    <p class="cs-guest-wishlist-copy__question">
+        <?= $escaper->escapeHtml(__('Do you want to add %1 product(s) from a shared wish list to your wish list?', $viewModel->getItemsCount())) ?>
+    </p>
+    <div class="cs-guest-wishlist-copy__actions">
+        <button type="submit" class="action primary">
+            <span><?= $escaper->escapeHtml(__('Add to My Wish List')) ?></span>
+        </button>
+        <a class="action secondary" href="<?= $escaper->escapeUrl($viewModel->getCancelUrl()) ?>">
+            <span><?= $escaper->escapeHtml(__('Cancel')) ?></span>
+        </a>
+    </div>
+</form>

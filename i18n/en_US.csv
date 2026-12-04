@@ -5,3 +5,8 @@ MageSuite,MageSuite
 "Guest Wishlist","Guest Wishlist"
 General,General
 "Guest wishlist cookie lifetime (minutes)","Guest wishlist cookie lifetime (minutes)"
+"The shared wish list doesn't exist.","The shared wish list doesn't exist."
+"Copy Wish List","Copy Wish List"
+"%1 product(s) have been added to your wish list.","%1 product(s) have been added to your wish list."
+"Do you want to add %1 product(s) from a shared wish list to your wish list?","Do you want to add %1 product(s) from a shared wish list to your wish list?"
+"Add to My Wish List","Add to My Wish List"

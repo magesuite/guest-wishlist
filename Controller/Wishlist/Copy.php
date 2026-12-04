@@ -1,39 +1,32 @@
 <?php
 
+declare(strict_types=1);
+
 namespace MageSuite\GuestWishlist\Controller\Wishlist;
 
-class Copy extends \Magento\Framework\App\Action\Action
+class Copy implements \Magento\Framework\App\Action\HttpGetActionInterface
 {
-    /**
-     * @var \MageSuite\GuestWishlist\Service\CookieBasedWishlistProvider
-     */
-    protected $cookieBasedWishlistProvider;
-
-    /**
-     * @var \Magento\Framework\Controller\Result\RedirectFactory
-     */
-    protected $redirectFactory;
-
     public function __construct(
-        \Magento\Framework\App\Action\Context $context,
-        \MageSuite\GuestWishlist\Service\CookieBasedWishlistProvider $cookieBasedWishlistProvider,
-        \Magento\Framework\Controller\Result\RedirectFactory $redirectFactory
-    ) {
-        parent::__construct($context);
+        protected \Magento\Framework\App\RequestInterface $request,
+        protected \Magento\Framework\View\Result\PageFactory $pageFactory,
+        protected \Magento\Framework\Controller\Result\RedirectFactory $redirectFactory,
+        protected \Magento\Framework\Message\ManagerInterface $messageManager,
+        protected \MageSuite\GuestWishlist\Service\CopySharedWishlist $copySharedWishlist
+    ) {}
 
-        $this->cookieBasedWishlistProvider = $cookieBasedWishlistProvider;
-        $this->redirectFactory = $redirectFactory;
-    }
-
-    public function execute()
+    public function execute(): \Magento\Framework\Controller\ResultInterface
     {
-        $redirect = $this->redirectFactory->create();
-        $sharingCode = $this->_request->getParam('sharing_code');
+        try {
+            $this->copySharedWishlist->getSharedWishlist((string)$this->request->getParam('sharing_code'));
+        } catch (\Magento\Framework\Exception\NoSuchEntityException $e) {
+            $this->messageManager->addErrorMessage($e->getMessage());
 
-        if (!empty($sharingCode)) {
-            $this->cookieBasedWishlistProvider->setCookieWithSharingCode($sharingCode);
+            return $this->redirectFactory->create()->setPath('wishlist/index/index');
         }
 
-        return $redirect->setPath('wishlist/index/index');
+        $page = $this->pageFactory->create();
+        $page->getConfig()->getTitle()->set(__('Copy Wish List'));
+
+        return $page;
     }
 }
